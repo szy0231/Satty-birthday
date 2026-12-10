@@ -70,8 +70,8 @@ body.has-prep .scene{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,20px);text-align:center}
 .intro h1{margin:0;font:500 clamp(22px,5.6vw,34px)/1.1 var(--serif);letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:var(--rust);animation:rise .8s .1s var(--ease) both}
 .intro>.anno{animation:fade .8s .2s both}
-.ticket{margin:4px 0;width:min(100%,880px,calc((100vh - 400px)*1.5));width:min(100%,880px,calc((100svh - 400px)*1.5));min-width:min(100%,300px);animation:rise 1s .25s var(--ease) both;transition:transform .5s var(--ease),filter .5s}
-.ticket img{display:block;width:100%;height:auto;aspect-ratio:1534/1021;filter:drop-shadow(0 18px 22px var(--shade)) drop-shadow(0 3px 4px var(--shade))}
+.ticket{margin:4px 0;width:min(100%,880px,calc((100vh - 400px)*1.98));width:min(100%,880px,calc((100svh - 400px)*1.98));min-width:min(100%,300px);animation:rise 1s .25s var(--ease) both;transition:transform .5s var(--ease),filter .5s}
+.ticket img{display:block;width:100%;height:auto;aspect-ratio:1760/887;filter:drop-shadow(0 18px 22px var(--shade)) drop-shadow(0 3px 4px var(--shade))}
 .intro .hand{animation:fade .8s .6s both}
 .board{border:0;background:none;padding:6px;margin-top:2px;width:min(78vw,340px);animation:rise .7s .9s var(--ease) both;transition:transform .15s var(--ease),filter .2s}
 .board img{display:block;width:100%;height:auto;aspect-ratio:1200/255;filter:drop-shadow(0 6px 8px var(--shade))}
@@ -81,7 +81,7 @@ body.has-prep .scene{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)
 .btn-line{border:1px solid var(--terracotta);background:color-mix(in srgb,var(--ivory) 80%,transparent);border-radius:2px;padding:12px 22px;min-height:44px;
   font:600 12px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta);transition:transform .15s var(--ease),background .2s}
 .btn-line:active{transform:scale(.96);background:var(--ivory)}
-body.has-prep .ticket{width:min(100%,880px,calc((100vh - 500px)*1.5));width:min(100%,880px,calc((100svh - 500px)*1.5))}
+body.has-prep .ticket{width:min(100%,880px,calc((100vh - 500px)*1.98));width:min(100%,880px,calc((100svh - 500px)*1.98))}
 .intro.boarding .ticket{transform:translateY(-16px) rotate(-1deg);filter:drop-shadow(0 30px 24px var(--shade))}
 .intro.leave{animation:out .55s .25s ease-in both}
 
@@ -191,8 +191,8 @@ body.has-prep .ticket{width:min(100%,880px,calc((100vh - 500px)*1.5));width:min(
   <p class="anno">Private journey · 2026</p>
   <h1 class="wash">A Ticket to India</h1>
   <figure class="ticket" id="ticket" style="margin-inline:0">
-    <img src="/img/ticket.webp" srcset="/img/ticket-900.webp 900w,/img/ticket.webp 1534w" sizes="(max-width:600px) 94vw,880px" width="1534" height="1021" fetchpriority="high"
-      alt="A vintage postcard from India addressed to Satty, with bougainvillea, a tiger, airmail edges and an Indian stamp">
+    <img src="/img/ticket.webp" srcset="/img/ticket-900.webp 900w,/img/ticket.webp 1760w" sizes="(max-width:600px) 94vw,880px" width="1760" height="887" fetchpriority="high"
+      alt="A Ticket to India. Admit one, special journey. Passenger: Satty. Destination: Back to Us. 2026 till forever. Issued by: Your Favourite People.">
   </figure>
   <p class="hand">2026 till forever</p>
   <p class="anno">Gurugram · Jaipur · Ranthambore</p>
