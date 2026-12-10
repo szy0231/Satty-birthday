@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" id="tc">
+<title>Satty · 上传视频</title>
+<style>
+/* ===== THEME: same block as public/satty.html. Swap in B or C below to change the look. ===== */
+/* A · Midnight burgundy (active) */
+:root{
+  --bg:#0F0F14; --paper:#1C1B22; --ink:#EFE8DA; --muted:#A9A193; --seal:#8E1B2E; --seal-ink:#EFE8DA; --accent:#C9A54C;
+  --font:ui-serif,"Iowan Old Style",Georgia,serif;
+}
+/* B · Emerald gold
+:root{
+  --bg:#0A1512; --paper:#12231E; --ink:#EAF2EC; --muted:#9FB3A9; --seal:#8A6A2A; --seal-ink:#F3EBD3; --accent:#E2C98A;
+  --font:ui-serif,Didot,Georgia,serif;
+}
+*/
+/* C · Navy rose gold
+:root{
+  --bg:#0B1022; --paper:#161E38; --ink:#EDEFF7; --muted:#A3AAC2; --seal:#9E4F5C; --seal-ink:#F6E9EC; --accent:#E7C6A1;
+  --font:-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*/
+/* ===== end of theme ===== */
+html{
+  --ease:cubic-bezier(.22,.8,.22,1);
+  --hair:color-mix(in srgb,var(--accent) 32%,transparent);
+  --foil:linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,var(--ink)),var(--accent) 45%,color-mix(in srgb,var(--accent) 65%,var(--bg)));
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--paper) 85%,var(--seal)),var(--bg) 60%) fixed,var(--bg);
+  color:var(--ink);font:400 15px/1.7 var(--font);-webkit-font-smoothing:antialiased;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+h1{margin:0;font:italic 500 40px/1.1 var(--font)}
+.foil-text{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 10px;font-size:12px;font-weight:400;letter-spacing:.3em;color:var(--accent)}
+.panel{background:var(--paper);border:1px solid var(--hair);border-radius:20px;padding:16px;animation:rise .6s var(--ease) both}
+.muted{color:var(--muted);font-size:13px}
+.btn{min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--foil);color:var(--bg);font-weight:600;letter-spacing:.14em;width:100%;
+  transition:transform .2s var(--ease),filter .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{filter:saturate(.3) brightness(.7)}
+.chip{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--accent);flex:none;transition:background .2s}
+.chip:active{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.chip:disabled{opacity:.35}
+.link{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--hair)}
+.link:first-of-type{border-top:0}
+.link code{flex:1;min-width:0;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
+.link b{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.awake{margin:12px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-size:14px;text-align:center}
+.q{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.q li{display:flex;flex-direction:column;gap:6px}
+.q .row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.q .row span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Joey's upload progress: a hairline track that fills, with the percentage */
+.track{height:2px;background:var(--hair);border-radius:2px;overflow:hidden}
+.track b{display:block;height:100%;background:var(--accent);box-shadow:0 0 8px var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
+.pct{font-variant-numeric:lining-nums tabular-nums;color:var(--accent);flex:none}
+.q li.ok .pct{color:var(--ink)}
+.q li.bad .pct{color:var(--seal-ink);background:var(--seal);padding:0 8px;border-radius:8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--hair)}
+.list li:first-child{border-top:0}
+.num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--seal-ink);
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--seal) 60%,var(--seal-ink)),var(--seal) 45%,color-mix(in srgb,var(--seal) 55%,var(--bg)))}
+.list .info{flex:1;min-width:0;font-size:14px}
+.list .info small{display:block;color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--paper);border:1px solid var(--accent);
+  color:var(--ink);padding:8px 18px;border-radius:999px;font-size:13px;z-index:9}
+</style>
+<script>document.getElementById('tc').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();</script>
+</head>
+<body>
+<main>
+  <header><h1 class="foil-text">Satty</h1><p class="muted" style="margin:4px 0 0">视频管理 · 只有你能打开这个页面</p></header>
+
+  <section class="panel" id="links-panel">
+    <h2>链接</h2>
+    <div class="link"><code><b>发给 Satty</b><span id="view-url">…</span></code><button class="chip" data-copy="view-url">复制</button></div>
+    <div class="link"><code><b>提前准备（?prep，在 Satty 的手机上先打开一次）</b><span id="prep-url">…</span></code><button class="chip" data-copy="prep-url">复制</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>上传视频</h2>
+    <input type="file" id="pick" accept="video/*" multiple hidden>
+    <button class="btn" id="pick-btn">选择视频（可多选）</button>
+    <p class="muted" style="margin:8px 0 0">按选择的顺序一个一个上传，原片不压缩。</p>
+    <p class="awake" id="awake" hidden>Keep this page open until uploads finish.<br>上传完成前请不要离开这个页面。</p>
+    <ul class="q" id="queue"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>现有视频 <span class="muted" id="count"></span></h2>
+    <ul class="list" id="list"><li class="muted">加载中…</li></ul>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = location.pathname.split('/')[2] || '';
+  const API = '/api/admin/' + KEY;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const size = b => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+  let toastT;
+  const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 2200); };
+  let busy = false;
+
+  async function api(path, data){
+    const r = await fetch(API + path, data === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+
+  /* ---------- links + list ---------- */
+  function paint(items){
+    $('count').textContent = items.length ? '· ' + items.length + ' 个' : '';
+    $('list').innerHTML = items.length ? items.map((it, i) => `<li>
+      <span class="num">${it.n}</span>
+      <span class="info">${size(it.bytes)}<small>${esc(it.file.split('.').pop().toUpperCase())} · ${esc(it.type || '')}</small></span>
+      <button class="chip" data-move="${it.n}" data-to="${it.n - 1}" aria-label="上移" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="chip" data-move="${it.n}" data-to="${it.n + 1}" aria-label="下移" ${i === items.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="chip" data-del="${it.n}">删除</button></li>`).join('') : '<li class="muted">还没有视频</li>';
+  }
+  async function refresh(){
+    try {
+      const d = await api('/list');
+      $('view-url').textContent = d.view || '（还没设置 VIEW_KEY）'; $('prep-url').textContent = d.prep || '—';
+      paint(d.items);
+    } catch (e) { $('list').innerHTML = '<li class="muted">没连上，刷新页面再试</li>'; }
+  }
+  document.addEventListener('click', async e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      const text = $(c.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); toast('已复制'); }
+      catch (err) { const r = document.createRange(); r.selectNodeContents($(c.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('请长按复制'); }
+      return;
+    }
+    const m = e.target.closest('[data-move]'), d = e.target.closest('[data-del]');
+    if (!m && !d) return;
+    if (busy) return toast('请等上传完成');
+    try {
+      if (m) paint((await api('/move', { from: +m.dataset.move, to: +m.dataset.to })).items);
+      else if (confirm('删除第 ' + d.dataset.del + ' 个视频？删除后无法恢复。')) { paint((await api('/delete', { n: +d.dataset.del })).items); toast('已删除'); }
+    } catch (err) { toast('没成功，再试一次'); refresh(); }
+  });
+
+  /* ---------- keep the screen awake while uploading ---------- */
+  let lock = null;
+  async function wake(){ try { if (busy && navigator.wakeLock && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+  const sleep = () => { try { lock && lock.release(); } catch (e) {} lock = null; };
+  addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- upload: one file after another, 50 MiB parts read with File.slice ---------- */
+  $('pick-btn').onclick = () => $('pick').click();
+  $('pick').onchange = async () => {
+    const files = [...$('pick').files]; $('pick').value = '';
+    if (!files.length || busy) return;
+    busy = true; $('pick-btn').disabled = true; $('awake').hidden = false; wake();
+    const rows = files.map(f => {
+      const li = document.createElement('li');
+      li.innerHTML = `<div class="row"><span>${esc(f.name)} · ${size(f.size)}</span><span class="pct">等待</span></div><div class="track"><b></b></div>`;
+      $('queue').appendChild(li); return li;
+    });
+    let ok = 0;
+    for (let i = 0; i < files.length; i++) {
+      const li = rows[i], show = (frac, text) => {
+        li.querySelector('.track b').style.transform = 'scaleX(' + Math.max(0, Math.min(1, frac)) + ')';
+        li.querySelector('.pct').textContent = text || Math.floor(frac * 100) + '%';
+      };
+      try { await upload(files[i], show); li.classList.add('ok'); show(1, '完成'); ok++; }
+      catch (e) { li.classList.add('bad'); show(0, '失败'); console.error(e); }
+      refresh();
+    }
+    busy = false; $('pick-btn').disabled = false; $('awake').hidden = true; sleep();
+    toast(ok === files.length ? '全部上传完成' : (files.length - ok) + ' 个没传上，可以再选一次');
+  };
+
+  function putPart(url, blob, onProgress){
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open('PUT', url); x.responseType = 'json'; x.timeout = 15 * 60 * 1000;
+      x.upload.onprogress = e => onProgress(e.loaded);
+      x.onload = () => (x.status === 200 && x.response && x.response.etag ? resolve(x.response.etag) : reject(new Error('HTTP ' + x.status)));
+      x.onerror = x.ontimeout = x.onabort = () => reject(new Error('network'));
+      x.send(blob);
+    });
+  }
+  async function upload(file, show){
+    show(0, '0%');
+    const s = await api('/upload/start', { name: file.name, size: file.size, type: file.type });
+    const ps = s.partSize, count = Math.max(1, Math.ceil(file.size / ps)), parts = [];
+    try {
+      for (let p = 1; p <= count; p++) {
+        const start = (p - 1) * ps, blob = file.slice(start, Math.min(file.size, start + ps));
+        const url = API + '/upload/part?file=' + encodeURIComponent(s.file) + '&uploadId=' + encodeURIComponent(s.uploadId) + '&part=' + p;
+        for (let attempt = 0; ; attempt++) {
+          try {
+            const etag = await putPart(url, blob, n => show((start + n) / file.size));
+            parts.push({ partNumber: p, etag }); break;
+          } catch (e) {
+            if (attempt >= 3) throw e;                                 // up to 3 retries per part
+            show(start / file.size, '重试 ' + (attempt + 1));
+            await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+          }
+        }
+      }
+      show(1, '收尾…');
+      await api('/upload/complete', { file: s.file, uploadId: s.uploadId, parts });
+    } catch (e) {
+      api('/upload/abort', { file: s.file, uploadId: s.uploadId }).catch(() => {});
+      throw e;
+    }
+  }
+
+  refresh();
+})();
+</script>
+</body>
+</html>

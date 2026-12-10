@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "satty-birthday",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "satty-birthday" }],
+  "vars": { "DOMAIN": "satty-bday.com" },
+  "routes": [{ "pattern": "satty-bday.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+  // Secrets (Cloudflare dashboard → Settings → Variables and Secrets): VIEW_KEY, ADMIN_KEY
+}
