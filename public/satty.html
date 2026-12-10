@@ -5,216 +5,250 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" id="tc">
 <meta property="og:title" content="For Satty 🎂">
 <meta property="og:type" content="website">
 <title>Happy Birthday, Satty!</title>
+<link rel="preload" href="/img/background.jpg" as="image">
 <style>
-/* ===== THEME: every color on this page comes from these variables. Swap in B or C below to change the look. ===== */
-/* A · Midnight burgundy (active) */
+/* ===== THEME: every color and font on this page comes from these variables (taken from the artwork). ===== */
 :root{
-  --bg:#0F0F14; --paper:#1C1B22; --ink:#EFE8DA; --muted:#A9A193; --seal:#8E1B2E; --seal-ink:#EFE8DA; --accent:#C9A54C;
-  --font:ui-serif,"Iowan Old Style",Georgia,serif;
+  --ivory:#F1DFC3;      /* warm ivory: cards, notes */
+  --paper:#E9C99D;      /* aged paper */
+  --terracotta:#AA432B; /* borders, stamps, buttons */
+  --rust:#71372E;       /* deep red-brown: headings, video backdrop */
+  --ink:#392A25;        /* body text */
+  --sage:#75806A;       /* success */
+  --blue:#617B85;       /* airmail stripe, quiet labels */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --hand:"Snell Roundhand","Savoye LET","Apple Chancery","Segoe Script",cursive;
+  --label:"Avenir Next","Helvetica Neue",system-ui,sans-serif;
 }
-/* B · Emerald gold
-:root{
-  --bg:#0A1512; --paper:#12231E; --ink:#EAF2EC; --muted:#9FB3A9; --seal:#8A6A2A; --seal-ink:#F3EBD3; --accent:#E2C98A;
-  --font:ui-serif,Didot,Georgia,serif;
-}
-*/
-/* C · Navy rose gold
-:root{
-  --bg:#0B1022; --paper:#161E38; --ink:#EDEFF7; --muted:#A3AAC2; --seal:#9E4F5C; --seal-ink:#F6E9EC; --accent:#E7C6A1;
-  --font:-apple-system,"Helvetica Neue",Arial,sans-serif;
-}
-*/
 /* ===== end of theme ===== */
 
-/* Satty's page. A sealed envelope opens onto a ring of numbered wax seals, one per video. Touching a seal grows
-   a postcard out of it holding that video. Helpers below are mixed only from the theme colors. */
+/* Satty's page: a postcard ticket on paper, BOARD NOW, then the messages as printed travel mementos.
+   Helpers below are mixed only from the theme colors. */
 html{
   --ease:cubic-bezier(.22,.8,.22,1);
-  --hair:color-mix(in srgb,var(--accent) 32%,transparent);
-  --shade:color-mix(in srgb,var(--bg) 70%,transparent);
-  --foil:linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,var(--ink)),var(--accent) 45%,color-mix(in srgb,var(--accent) 65%,var(--bg)));
-  --wax:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--seal) 60%,var(--seal-ink)),var(--seal) 45%,color-mix(in srgb,var(--seal) 55%,var(--bg)));
-  --wax-rim:color-mix(in srgb,var(--seal) 60%,var(--bg));
-  --wax-hi:color-mix(in srgb,var(--seal-ink) 45%,transparent);
-  color-scheme:dark;
-  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  --hair:color-mix(in srgb,var(--terracotta) 45%,transparent);
+  --shade:color-mix(in srgb,var(--rust) 30%,transparent);
+  --airmail:repeating-linear-gradient(-45deg,var(--terracotta) 0 9px,transparent 9px 16px,var(--blue) 16px 25px,transparent 25px 32px);
+  color-scheme:light;
+  -webkit-text-size-adjust:100%;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{
-  margin:0;background:radial-gradient(120% 75% at 50% 0%,color-mix(in srgb,var(--paper) 85%,var(--seal)),var(--bg) 60%) fixed,var(--bg);
-  color:var(--ink);font:400 15px/1.8 var(--font);overflow:hidden;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  -webkit-font-smoothing:antialiased;
-}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;z-index:1;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-#dust,#foil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#dust{z-index:0}#foil{z-index:40}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
-.foil-text{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
-@keyframes out{to{opacity:0;transform:translateY(-10px)}}
+html,body{min-height:100%}
+html.locked,html.locked body{overflow:hidden}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--serif);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* the paper background, fixed behind everything (iOS ignores background-attachment:fixed) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/img/background.jpg) left top/cover no-repeat,var(--paper);animation:fade .8s ease both}
+/* on a tall phone screen, slide the artwork so only the tips of the bougainvillea show behind the titles */
+@media (max-aspect-ratio:1/1){body::before{background-position:42% top}}
+.intro h1,.collection h2,.collection .sub,.anno{text-shadow:0 0 14px var(--ivory),0 0 4px var(--ivory)}
+/* a soft wash of paper behind titles, so the flowers never fight the words */
+.wash{position:relative;isolation:isolate}
+.wash::before{content:"";position:absolute;inset:-18px 0;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--ivory) 80%,transparent),transparent);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px}
 @keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes out{to{opacity:0;transform:translateY(-12px)}}
+.scene{min-height:100vh;min-height:100svh;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body.has-prep .scene{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.anno{margin:0;font:600 11px/1.5 var(--label);letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--terracotta);text-align:center}
+.hand{margin:0;font:400 clamp(26px,7vw,36px)/1.2 var(--hand);color:var(--rust);text-align:center}
 
-.shell{position:relative;z-index:2;height:100%;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;padding-block:12px}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:transparent;display:grid;place-items:center;flex:none;
-  transition:transform .18s var(--ease),background .25s,border-color .25s}
-.icon-btn:hover{border-color:var(--accent)}
-.icon-btn:active{transform:scale(.88);background:color-mix(in srgb,var(--accent) 16%,transparent)}
-.icon-btn svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.hint{margin:0;font-size:12px;letter-spacing:.32em;text-indent:.32em;color:var(--muted);text-align:center;text-transform:uppercase}
+/* sound: a small outlined circle, top right */
+.snd{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--terracotta);background:color-mix(in srgb,var(--ivory) 70%,transparent);display:grid;place-items:center;padding:0;transition:transform .18s var(--ease)}
+.snd:active{transform:scale(.9)}
+.snd svg{width:18px;height:18px;stroke:var(--terracotta);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- intro ---------- */
-#intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center}
-#intro>*{animation:rise .9s var(--ease) backwards}
-#intro>*:nth-child(2){animation-delay:.12s}#intro>*:nth-child(3){animation-delay:.24s}#intro>*:nth-child(4){animation-delay:.36s}
-#intro.leave{animation:out .5s ease-in both}
-h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-.01em;padding:0 .08em .06em}
-.lead{margin:0;font:400 clamp(16px,4.4vw,19px)/1.7 var(--font);letter-spacing:.12em;color:var(--muted);min-height:1.7em}
-.lead b{font:italic 500 1.35em/1 var(--font);letter-spacing:.02em;font-variant-numeric:lining-nums;color:var(--accent);margin-right:.25em}
-.env{position:relative;width:250px;height:166px;margin-top:clamp(40px,8vh,70px);perspective:800px;filter:drop-shadow(0 34px 30px var(--shade));border:0;background:none;padding:0;transition:transform .4s var(--ease)}
-.env:hover{transform:translateY(-4px)}
-.env:active{transform:scale(.97)}
-.env i{position:absolute;inset:0;border-radius:3px}
-.env .bk{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 60%,var(--bg)) 0 58%,color-mix(in srgb,var(--paper) 88%,var(--ink)) 58%);box-shadow:inset 0 0 0 1px var(--hair)}
-.env .cd{left:18px;right:18px;top:8px;bottom:auto;height:142px;background:color-mix(in srgb,var(--paper) 80%,var(--ink));border:1px solid var(--hair);border-radius:2px;transition:transform 1s cubic-bezier(.3,0,.2,1)}
-.env .pk{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 90%,var(--ink)),var(--paper));clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-.env .fl{height:60%;bottom:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 84%,var(--ink)),color-mix(in srgb,var(--paper) 94%,var(--ink)));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.2,1),background .3s .25s}
-.env .seal{position:absolute;left:50%;top:58%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
-  background:var(--wax);color:var(--seal-ink);display:grid;place-items:center;font:italic 600 32px/1 var(--font);
-  box-shadow:0 4px 10px var(--shade),inset 0 0 0 4px var(--wax-rim),inset 0 1px 0 var(--wax-hi);
-  animation:beat 2.6s ease-in-out infinite;transition:transform .35s cubic-bezier(.6,-.4,.7,.3),opacity .3s}
-@keyframes beat{0%,100%{box-shadow:0 4px 10px var(--shade),inset 0 0 0 4px var(--wax-rim),inset 0 1px 0 var(--wax-hi),0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}
-  60%{box-shadow:0 4px 10px var(--shade),inset 0 0 0 4px var(--wax-rim),inset 0 1px 0 var(--wax-hi),0 0 0 18px color-mix(in srgb,var(--accent) 0%,transparent)}}
-.env.open .seal{transform:scale(0) rotate(40deg);opacity:0;animation:none}
-.env.open .fl{transform:rotateX(180deg);background:color-mix(in srgb,var(--paper) 55%,var(--bg));z-index:-1}
-.env.open .cd{transform:translateY(-120px)}
-.retry{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:10px 26px;letter-spacing:.2em;font-size:13px;color:var(--accent);transition:transform .2s var(--ease),background .2s}
-.retry:active{transform:scale(.95);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+/* ---------- scene one: the ticket ---------- */
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,20px);text-align:center}
+.intro h1{margin:0;font:500 clamp(22px,5.6vw,34px)/1.1 var(--serif);letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:var(--rust);animation:rise .8s .1s var(--ease) both}
+.intro>.anno{animation:fade .8s .2s both}
+.ticket{margin:4px 0;width:min(100%,880px,calc((100vh - 400px)*1.5));width:min(100%,880px,calc((100svh - 400px)*1.5));min-width:min(100%,300px);animation:rise 1s .25s var(--ease) both;transition:transform .5s var(--ease),filter .5s}
+.ticket img{display:block;width:100%;height:auto;aspect-ratio:1534/1021;filter:drop-shadow(0 18px 22px var(--shade)) drop-shadow(0 3px 4px var(--shade))}
+.intro .hand{animation:fade .8s .6s both}
+.board{border:0;background:none;padding:6px;margin-top:2px;width:min(78vw,340px);animation:rise .7s .9s var(--ease) both;transition:transform .15s var(--ease),filter .2s}
+.board img{display:block;width:100%;height:auto;aspect-ratio:1200/255;filter:drop-shadow(0 6px 8px var(--shade))}
+.board:hover{transform:translateY(-2px)}
+.board:active{transform:scale(.96)}
+.intro .lead{margin:0;min-height:1.5em;font:italic 400 16px/1.5 var(--serif);color:var(--rust)}
+.btn-line{border:1px solid var(--terracotta);background:color-mix(in srgb,var(--ivory) 80%,transparent);border-radius:2px;padding:12px 22px;min-height:44px;
+  font:600 12px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta);transition:transform .15s var(--ease),background .2s}
+.btn-line:active{transform:scale(.96);background:var(--ivory)}
+body.has-prep .ticket{width:min(100%,880px,calc((100vh - 500px)*1.5));width:min(100%,880px,calc((100svh - 500px)*1.5))}
+.intro.boarding .ticket{transform:translateY(-16px) rotate(-1deg);filter:drop-shadow(0 30px 24px var(--shade))}
+.intro.leave{animation:out .55s .25s ease-in both}
 
-/* ---------- the ring of seals ---------- */
-#scene{flex:1;display:flex;flex-direction:column;min-height:0;animation:rise 1s var(--ease) backwards}
-.bar{display:flex;align-items:center;justify-content:flex-end;height:48px}
-.field{position:relative;flex:1;min-height:0}
-.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:.25em;transition:opacity .5s;white-space:nowrap}
-.center b{font:italic 500 var(--cf,44px)/1 var(--font);padding:0 .08em .08em}
-.center span{font:400 12px/1.6 var(--font);letter-spacing:.32em;text-indent:.32em;color:var(--muted);text-transform:uppercase}
-.item{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
-  border:0;background:none;padding:0;border-radius:50%;transition:left .6s var(--ease),top .6s var(--ease),width .6s var(--ease),height .6s var(--ease);
-  animation:pop .8s cubic-bezier(.3,1.4,.5,1) var(--in) backwards}
-@keyframes pop{from{opacity:0;transform:scale(.2)}}
-.bob{display:block;width:100%;height:100%;animation:bob var(--d) ease-in-out var(--dl) infinite alternate}
-@keyframes bob{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
-.wseal{position:relative;display:grid;place-items:center;width:100%;height:100%;transition:transform .45s var(--ease)}
-.wseal::before{content:"";position:absolute;inset:6%;border-radius:var(--blob,50%);transform:rotate(var(--turn,0deg));background:var(--wax);
-  box-shadow:0 8px 14px -6px var(--shade),inset 0 0 0 calc(var(--s)*.055) var(--wax-rim),inset 0 1px 0 var(--wax-hi);transition:filter 1s}
-.wseal span{position:relative;font:500 calc(var(--s)*.34)/1 var(--font);font-variant-numeric:lining-nums;letter-spacing:.02em;
-  color:var(--seal-ink);text-shadow:0 1px 0 var(--wax-rim);transition:opacity 1s}
-.item:hover .wseal,.item:focus-visible .wseal{transform:scale(1.14)}
-.item:active .wseal{transform:scale(.9)}
-.read .wseal::before{filter:saturate(.35) brightness(.72)}
-.read .wseal span{opacity:.6}
+/* ---------- scene two: postmarked with love ---------- */
+.collection{max-width:1040px;margin:0 auto;animation:rise .8s var(--ease) both;padding-top:calc(64px + env(safe-area-inset-top,0px))}
+.collection header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:clamp(28px,5vh,48px)}
+.collection h2{margin:0;font:500 clamp(30px,8.5vw,56px)/1.05 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-wrap:balance}
+.collection .sub{margin:0;max-width:30em;font:italic 400 clamp(16px,4.2vw,19px)/1.55 var(--serif);color:var(--ink)}
+.rule{width:64px;height:1px;background:var(--terracotta)}
+.grid{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px;max-width:900px}
+.grid li{width:calc((100% - 16px)/2);filter:drop-shadow(0 10px 10px var(--shade)) drop-shadow(0 1px 1px var(--shade));transform:rotate(var(--tilt,0deg));animation:rise .7s var(--in,0s) var(--ease) both}
+@media (max-width:339px){.grid li{width:100%}}
+@media (min-width:720px){.grid{gap:34px 28px}.grid li{width:calc((100% - 56px)/3)}}
+/* a printed memento: ivory stock, a fine terracotta frame, notches and a perforated stub */
+.memo{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;min-height:196px;border:0;padding:18px 16px 0;text-align:left;
+  background:radial-gradient(120% 90% at 30% 10%,var(--ivory),color-mix(in srgb,var(--ivory) 80%,var(--paper)));
+  -webkit-mask:radial-gradient(circle 9px at 0 62%,transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,transparent 96%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 62%,transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,transparent 96%,#000) right/51% 100% no-repeat;
+  transition:transform .25s var(--ease)}
+.memo::before{content:"";position:absolute;inset:6px;border:1px solid var(--hair);pointer-events:none}
+.memo::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--airmail);opacity:.75}
+.memo:hover{transform:translateY(-3px)}
+.memo:active{transform:scale(.97)}
+.memo .serial{font:600 10.5px/1 var(--label);letter-spacing:.22em;color:var(--terracotta)}
+.memo .no{font:500 clamp(40px,12vw,54px)/1 var(--serif);color:var(--rust);font-variant-numeric:lining-nums;margin-top:4px}
+.memo .from{font:600 10px/1.3 var(--label);letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
+.memo .from i{display:block;font:400 19px/1.2 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink);margin-top:2px}
+.memo .open{margin-top:auto;padding:11px 0 13px;border-top:1px dashed var(--terracotta);font:600 10.5px/1 var(--label);letter-spacing:.2em;color:var(--terracotta);white-space:nowrap}
+.memo .pm{position:absolute;top:12px;right:10px;width:58px;height:58px;opacity:.55;transform:rotate(14deg);pointer-events:none}
+.memo .pm *{fill:none;stroke:var(--terracotta);stroke-width:1.2}
+.memo .pm text{fill:var(--terracotta);stroke:none;font:600 7.5px var(--label);letter-spacing:.12em}
+.delivered{position:absolute;right:10px;top:76px;transform:rotate(-12deg);border:2px solid var(--sage);border-radius:3px;padding:3px 7px;
+  font:700 10px/1 var(--label);letter-spacing:.2em;color:var(--sage);opacity:.85;pointer-events:none;animation:fade .4s both}
+.empty{text-align:center;font:italic 400 17px/1.5 var(--serif);color:var(--rust)}
+.onward{display:flex;justify-content:center;margin-top:clamp(36px,6vh,56px)}
 
-/* ---------- the postcard ---------- */
-.veil{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  padding:calc(30px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
-  animation:fade .35s ease both}
-.veil.closing{animation:out .28s ease-in both}
-.cardwrap{position:relative;transform-origin:var(--ox,50%) var(--oy,50%);animation:bloom .7s cubic-bezier(.2,.9,.25,1.05) both}
-@keyframes bloom{from{opacity:0;transform:scale(.2)}}
-.card{display:flex;padding:10px;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 92%,var(--ink)),var(--paper));
-  box-shadow:0 50px 80px -30px var(--shade),0 16px 30px -14px var(--shade),inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--hair)}
-.vbox{position:relative;aspect-ratio:var(--ar,.5625);border-radius:21px;overflow:hidden;background:var(--bg);
-  width:min(calc(100vw - 54px),440px,calc((100vh - 170px)*var(--ar,.5625)));
-  width:min(calc(100vw - 54px),440px,calc((100svh - 170px)*var(--ar,.5625)))}
-.vbox video{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg);outline:0}
-/* the number, pressed into the postcard's corner */
-.cseal{position:absolute;top:-16px;right:-14px;z-index:3;--s:56px;width:var(--s);height:var(--s);transform:rotate(8deg);
-  filter:drop-shadow(0 8px 12px var(--shade));animation:land .6s cubic-bezier(.3,1.5,.5,1) .55s backwards;pointer-events:none}
-@keyframes land{from{opacity:0;transform:translate(12px,-16px) rotate(-16deg) scale(1.6)}}
-/* play: the first tap on a ready video */
+/* ---------- scene three: the note ---------- */
+.closing{display:flex;align-items:center;justify-content:center}
+.note{position:relative;width:min(100%,560px);padding:46px clamp(22px,6vw,48px) 34px;text-align:center;transform:rotate(-1deg);
+  background:radial-gradient(120% 90% at 30% 10%,var(--ivory),color-mix(in srgb,var(--ivory) 78%,var(--paper)));
+  box-shadow:0 26px 40px -18px var(--shade),0 2px 4px var(--shade);animation:rise .8s var(--ease) both;display:flex;flex-direction:column;align-items:center;gap:18px}
+.note::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--airmail);opacity:.8}
+.note::after{content:"";position:absolute;inset:10px;border:1px solid var(--hair);pointer-events:none}
+.note h2{margin:0;font:500 clamp(24px,6.6vw,34px)/1.25 var(--serif);color:var(--rust);text-wrap:balance}
+.note p{margin:0}
+.note .sub{font:italic 400 clamp(16px,4.3vw,18px)/1.6 var(--serif)}
+.note .sign{font:400 clamp(30px,8vw,40px)/1.2 var(--hand);color:var(--terracotta)}
+.note .btn-line{position:relative;z-index:1}
+
+/* ---------- the viewer ---------- */
+.veil{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--rust) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;touch-action:none;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  animation:fade .3s ease both}
+.veil.closing{animation:out .25s ease-in both}
+.viewer{display:flex;flex-direction:column;align-items:center;gap:12px;touch-action:auto}
+.vhead{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ivory)}
+.vhead h3{margin:0;font:600 12px/1.3 var(--label);letter-spacing:.24em;text-transform:uppercase}
+.vhead h3 i{display:block;font:400 22px/1.2 var(--hand);letter-spacing:0;text-transform:none;color:var(--paper)}
+.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--paper);background:transparent;display:grid;place-items:center;padding:0}
+.x svg{width:18px;height:18px;stroke:var(--ivory);fill:none;stroke-width:1.5;stroke-linecap:round}
+.x:active{transform:scale(.9)}
+.card{position:relative;padding:8px;background:var(--ivory);box-shadow:0 30px 50px -20px var(--shade),inset 0 0 0 4px var(--ivory),inset 0 0 0 5px var(--hair)}
+.vbox{position:relative;aspect-ratio:var(--ar,.5625);overflow:hidden;background:var(--ink);
+  width:min(calc(100vw - 40px),560px,calc((100vh - 190px)*var(--ar,.5625)));
+  width:min(calc(100vw - 40px),560px,calc((100svh - 190px)*var(--ar,.5625)))}
+.vbox video{display:block;width:100%;height:100%;object-fit:contain;background:var(--ink);outline:0}
 .go{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;z-index:2;padding:0;
-  border:1px solid var(--accent);background:color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transition:transform .2s var(--ease)}
+  border:2px solid var(--ivory);background:color-mix(in srgb,var(--terracotta) 85%,transparent);display:grid;place-items:center;
+  box-shadow:0 8px 20px var(--shade);animation:fade .4s both;transition:transform .2s var(--ease)}
 .go:active{transform:scale(.9)}
-.go svg{width:26px;height:26px;fill:var(--accent);margin-left:5px}
+.go svg{width:26px;height:26px;fill:var(--ivory);margin-left:5px}
 /* shown instead of a frozen picture while the video is still arriving */
 .buf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;
-  background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .3s ease both}
+  background:color-mix(in srgb,var(--ivory) 92%,transparent);color:var(--ink);animation:fade .3s ease both}
 .ring{position:relative;width:92px;height:92px;display:grid;place-items:center}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:2}
+.ring circle{fill:none;stroke-width:2.5}
 .ring .trk{stroke:var(--hair)}
-.ring .arc{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .3s linear;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 60%,transparent))}
-.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid var(--hair);border-top-color:var(--accent);animation:turn 1.4s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-.ring b{font:500 24px/1 var(--font);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
-.buf p{margin:0;font-size:13px;letter-spacing:.12em;color:var(--muted);min-height:1.8em}
-.skip{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.18em;color:var(--accent)}
-.skip:active{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ring .arc{stroke:var(--terracotta);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .3s linear}
+.ring b{font:500 24px/1 var(--serif);color:var(--rust);font-variant-numeric:lining-nums tabular-nums}
+.buf p{margin:0;font:600 11px/1.6 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--rust);min-height:1.8em}
+.vnav{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--paper);font:600 11px/1 var(--label);letter-spacing:.2em}
+.vnav button{min-height:44px;min-width:44px;border:1px solid var(--paper);background:transparent;border-radius:2px;padding:0 14px;color:var(--ivory);font:600 11px/1 var(--label);letter-spacing:.18em;text-transform:uppercase}
+.vnav button:disabled{opacity:.3}
+.vnav button:active{background:color-mix(in srgb,var(--ivory) 15%,transparent)}
 
-.prep{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;width:max-content;
-  max-width:calc(100% - 32px);padding:10px 18px;border-radius:16px;background:var(--paper);color:var(--ink);border:1px solid var(--hair);font-size:13px;line-height:1.6;text-align:center;
-  box-shadow:0 16px 30px -12px var(--shade)}
-.prep b{display:block;font-weight:600}
-.prep span{color:var(--muted)}
-.prep.ok{border-color:var(--accent)}
-.prep.ok b{color:var(--accent)}
+/* ---------- ?prep: the luggage tag ---------- */
+.prep{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;width:min(calc(100% - 24px),460px);
+  display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--ivory);color:var(--ink);border:1px solid var(--terracotta);border-radius:3px;
+  font:400 13px/1.5 var(--label);text-align:left;box-shadow:0 14px 26px -12px var(--shade)}
+.prep svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--terracotta);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.prep b{display:block;font:600 13px/1.4 var(--label);color:var(--rust)}
+.prep span{color:var(--ink)}
+.prep.ok{border-color:var(--sage)}
+.prep.ok b{color:var(--sage)}.prep.ok svg{stroke:var(--sage)}
+.prep.err b{color:var(--terracotta)}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
-<script>document.getElementById('tc').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();</script>
+<script>document.getElementById('tc').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();</script>
 </head>
 <body>
-<canvas id="dust"></canvas>
-<div class="shell">
-  <section id="intro">
-    <h1 class="foil-text">Dear Satty</h1>
-    <p class="lead" id="lead"></p>
-    <button class="env" id="env" aria-label="Open the envelope" hidden><i class="bk"></i><i class="cd"></i><i class="pk"></i><i class="fl"></i><span class="seal">S</span></button>
-    <p class="hint" id="open-hint" hidden>Tap the seal to open</p>
-    <button class="retry" id="retry" hidden>Try again</button>
-  </section>
+<button class="snd" id="snd" aria-label="Turn sound effects off" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="snd-wave" d="M17 8.5a5 5 0 010 7"/></svg></button>
 
-  <section id="scene" hidden>
-    <header class="bar">
-      <button class="icon-btn" id="snd" aria-label="Sound off" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="snd-wave" d="M17 8.5a5 5 0 010 7"/></svg></button>
-    </header>
-    <div class="field" id="field">
-      <div class="center" id="center"><span>Happy Birthday</span><b class="foil-text">Satty</b></div>
+<main class="scene intro" id="intro">
+  <p class="anno">Private journey · 2026</p>
+  <h1 class="wash">A Ticket to India</h1>
+  <figure class="ticket" id="ticket" style="margin-inline:0">
+    <img src="/img/ticket.webp" srcset="/img/ticket-900.webp 900w,/img/ticket.webp 1534w" sizes="(max-width:600px) 94vw,880px" width="1534" height="1021" fetchpriority="high"
+      alt="A vintage postcard from India addressed to Satty, with bougainvillea, a tiger, airmail edges and an Indian stamp">
+  </figure>
+  <p class="hand">2026 till forever</p>
+  <p class="anno">Gurugram · Jaipur · Ranthambore</p>
+  <button class="board" id="board" hidden><img src="/img/board-now.webp" width="1200" height="255" alt="Board now"></button>
+  <p class="lead" id="lead"></p>
+  <button class="btn-line" id="retry" hidden>Try again</button>
+</main>
+
+<main class="scene collection" id="scene" hidden>
+  <header class="wash">
+    <p class="anno">Messages from your people<span id="count"></span></p>
+    <h2>Postmarked with Love</h2>
+    <span class="rule"></span>
+    <p class="sub">You brought us to India. We thought we’d bring a little bit of everyone back to you.</p>
+  </header>
+  <ol class="grid" id="grid"></ol>
+  <p class="empty" id="empty" hidden>Your messages are still on their way.</p>
+  <div class="onward"><button class="btn-line" id="to-end">Turn to the last page →</button></div>
+</main>
+
+<section class="scene closing" id="closing" hidden>
+  <article class="note">
+    <p class="anno">A note tucked into the journal</p>
+    <h2>You brought us to India. We brought everyone back to you.</h2>
+    <p class="sub">Here’s to the places we’ve been, the people we’ve met, and all the memories still waiting to happen.</p>
+    <p class="sign">2026 till forever.</p>
+    <button class="btn-line" id="revisit">Revisit the journey</button>
+  </article>
+</section>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="viewer">
+    <div class="vhead">
+      <h3 id="v-title"></h3>
+      <button class="x" id="veil-x" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-  </section>
-</div>
-
-<div class="veil" id="veil" hidden>
-  <div class="cardwrap" id="cardwrap">
-    <article class="card">
+    <div class="card">
       <div class="vbox" id="vbox">
         <video id="player" playsinline controls preload="metadata"></video>
         <button class="go" id="go" aria-label="Play" hidden><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></button>
         <div class="buf" id="buf" hidden>
           <div class="ring"><svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="34"/><circle class="arc" id="buf-arc" cx="40" cy="40" r="34"/></svg><b id="buf-pct">0</b></div>
           <p id="buf-txt">Getting your video ready</p>
-          <button class="skip" id="buf-skip">Play now</button>
+          <button class="btn-line" id="buf-skip">Play now</button>
         </div>
       </div>
-    </article>
-    <span class="cseal"><span class="wseal"><span id="cseal-n"></span></span></span>
+    </div>
+    <nav class="vnav" aria-label="Messages">
+      <button id="prev">‹ Prev</button><span id="v-pos"></span><button id="next">Next ›</button>
+    </nav>
   </div>
-  <button class="icon-btn" id="veil-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<div class="prep" id="prep" hidden><b id="prep-h"></b><span id="prep-s"></span></div>
-<canvas id="foil"></canvas>
+<div class="prep" id="prep" role="status" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="10" width="22" height="16" rx="2"/><path d="M12 10V7a2 2 0 012-2h4a2 2 0 012 2v3M5 16h22M14 16v3h4v-3"/></svg>
+  <div><b id="prep-h"></b><span id="prep-s"></span></div>
+</div>
 
 <script>
 (() => {
@@ -223,14 +257,19 @@ h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-
   const KEY = location.pathname.split('/')[2] || '';                 // already URL-encoded, as it came
   const vidUrl = it => '/v/' + KEY + '/' + it.file;
   const prep = new URLSearchParams(location.search).has('prep');     // the person setting up the device, not Satty
-  const themeColor = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const pad = n => String(n).padStart(2, '0');
   document.addEventListener('touchstart', () => {}, {passive:true}); // enables :active on iOS
 
+  // Delivered (watched) state: localStorage only, by file. ?prep never marks.
   let items = [], read = new Set();
   try { read = new Set(JSON.parse(localStorage.getItem('satty-read') || '[]')); } catch (e) {}
-  const markRead = file => { if (prep) return; read.add(file); try { localStorage.setItem('satty-read', JSON.stringify([...read])); } catch (e) {} };
+  const markRead = file => {
+    if (prep || read.has(file)) return;
+    read.add(file); try { localStorage.setItem('satty-read', JSON.stringify([...read])); } catch (e) {}
+    paintDelivered();
+  };
 
-  /* ---------- sound + haptics ---------- */
+  /* ---------- sound effects (soft tones on taps; never autoplay audio) ---------- */
   let ac, sound = true;
   function tone(f0, f1, dur, type, vol, delay = 0){
     if (!sound) return;
@@ -247,10 +286,14 @@ h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-
   const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319];
   const fx = {
     tap(){ tone(880, 1320, .16, 'sine', .035); buzz(8); },
-    hover(k){ const f = SCALE[k % SCALE.length]; tone(f, f, .5, 'sine', .018); },
-    pick(k){ const f = SCALE[k % SCALE.length]; tone(130, 60, .18, 'triangle', .14); tone(f, f, .9, 'sine', .05, .05); tone(f * 1.5, f * 1.5, 1.1, 'sine', .03, .14); buzz(12); },
+    pick(k){ const f = SCALE[k % SCALE.length]; tone(130, 60, .18, 'triangle', .14); tone(f, f, .9, 'sine', .05, .05); buzz(12); },
     close(){ tone(520, 380, .14, 'sine', .03); buzz(5); },
     open(){ tone(130, 50, .24, 'triangle', .26); [659,784,988,1319].forEach((f,i) => tone(f, f, .9, 'sine', .04, .2 + i*.11)); buzz(30); }
+  };
+  $('snd').onclick = () => {
+    sound = !sound;
+    $('snd').setAttribute('aria-pressed', sound); $('snd').setAttribute('aria-label', sound ? 'Turn sound effects off' : 'Turn sound effects on');
+    $('snd-wave').setAttribute('d', sound ? 'M17 8.5a5 5 0 010 7' : 'M17 9.5l4 5M21 9.5l-4 5'); fx.tap();
   };
 
   /* ---------- loading ---------- */
@@ -261,89 +304,107 @@ h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-
       if (!r.ok) throw new Error(r.status);
       items = (await r.json()).items || [];
     } catch (e) {
-      $('lead').textContent = 'Couldn’t connect'; $('retry').hidden = false; return;
+      $('lead').textContent = 'Couldn’t reach the station. Check the connection.'; $('retry').hidden = false; return;
     }
-    if (!items.length) { $('lead').textContent = 'Your wishes are on their way'; return; }
-    $('lead').innerHTML = '<b>' + items.length + '</b>' + (items.length === 1 ? 'birthday wish' : 'birthday wishes') + ' for you';
-    $('env').hidden = false; $('open-hint').hidden = false;
-    startLoader();                                                    // videos start coming before the envelope is even opened
+    $('board').hidden = false;
+    if (items.length) startLoader();                                  // videos start coming before boarding
   }
   $('retry').onclick = () => { fx.tap(); load(); };
 
-  /* ---------- the ring ----------
-     Seals sit on a circle, numbered clockwise from the top. When one circle cannot hold them at a comfortable
-     size, a second (then third) circle forms inside it. The middle stays clear for the title while it can. */
-  const field = $('field'), BLOBS = ['47% 53% 51% 49%/52% 47% 53% 48%', '52% 48% 47% 53%/49% 53% 47% 51%', '49% 51% 54% 46%/47% 52% 48% 53%', '53% 47% 49% 51%/51% 48% 52% 49%'];
-  function plan(n, W, H){
-    const R = Math.min(W, H) / 2 - 6;
-    for (const clear of [62, 0]) {
-      for (let s = Math.min(96, R * .5); s >= 40; s -= 2) {
-        const rings = []; let cap = 0;
-        for (let r = R - s / 2; r - s / 2 >= clear && cap < n; r -= s * 1.16) {
-          const c = Math.max(1, Math.floor(2 * Math.PI * r / (s * 1.2))); rings.push({ r, c }); cap += c;
-        }
-        if (cap >= n) return { s, rings, cap, clear: clear > 0 };
-      }
-    }
-    return { s: 40, rings: [{ r: R - 20, c: n }], cap: n, clear: false };
+  /* ---------- scenes ---------- */
+  const scenes = ['intro', 'scene', 'closing'];
+  function showScene(id){
+    scenes.forEach(s => { $(s).hidden = s !== id; });
+    window.scrollTo(0, 0);
   }
-  function layout(){
-    const n = items.length, W = field.clientWidth, H = field.clientHeight; if (!n || !W || !H) return;
-    const { s, rings, cap, clear } = plan(n, W, H);
-    let left = n; const counts = rings.map((g, j) => { const c = j === rings.length - 1 ? left : Math.min(left, Math.round(n * g.c / cap)); left -= c; return c; });
-    let k = 0;
-    rings.forEach((g, j) => {
-      for (let i = 0; i < counts[j]; i++, k++) {
-        const a = -Math.PI / 2 + (i + (j % 2) * .5) * 2 * Math.PI / counts[j], el = field.children[k + 1];
-        el.style.setProperty('--x', (W / 2 + g.r * Math.cos(a)).toFixed(1) + 'px');
-        el.style.setProperty('--y', (H / 2 + g.r * Math.sin(a)).toFixed(1) + 'px');
-        el.style.setProperty('--s', s + 'px');
-      }
-    });
-    const inner = rings[rings.length - 1].r - s / 2;
-    $('center').style.opacity = clear ? 1 : 0;
-    $('center').style.setProperty('--cf', Math.max(26, Math.min(64, inner * .42)) + 'px');
-  }
-  function build(){
-    field.querySelectorAll('.item').forEach(el => el.remove());
-    field.insertAdjacentHTML('beforeend', items.map((it, k) =>
-      `<button class="item${read.has(it.file) ? ' read' : ''}" data-k="${k}" aria-label="Video ${it.n}"
-        style="--in:${(.25 + k * .06).toFixed(2)}s;--d:${(3 + (k * 7 % 5) * .5).toFixed(1)}s;--dl:${(-(k * 3 % 7) * .6).toFixed(1)}s;--blob:${BLOBS[k % BLOBS.length]};--turn:${(k * 47) % 360}deg">
-        <span class="bob"><span class="wseal"><span>${it.n}</span></span></span></button>`).join(''));
-    layout();
-  }
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+  $('board').onclick = () => {
+    if ($('intro').classList.contains('boarding')) return;
+    fx.open(); build();
+    $('intro').classList.add('boarding');
+    setTimeout(() => $('intro').classList.add('leave'), reduce ? 0 : 350);
+    setTimeout(() => { showScene('scene'); const first = $('grid').querySelector('.memo'); if (first) first.focus({ preventScroll: true }); }, reduce ? 0 : 900);
+  };
+  $('to-end').onclick = () => { fx.tap(); showScene('closing'); $('revisit').focus({ preventScroll: true }); };
+  $('revisit').onclick = () => { fx.tap(); showScene('scene'); };
 
-  /* ---------- opening a postcard ---------- */
-  let openK = -1;
-  field.addEventListener('pointerover', e => { const it = e.target.closest('.item'); if (it && e.pointerType === 'mouse' && !it.contains(e.relatedTarget)) fx.hover(+it.dataset.k); });
-  field.addEventListener('click', e => {
-    const el = e.target.closest('.item'); if (!el) return;
-    const k = openK = +el.dataset.k, it = items[k], b = el.getBoundingClientRect();
-    $('cseal-n').textContent = it.n;
-    $('veil').classList.remove('closing'); $('veil').hidden = false;
-    const wrap = $('cardwrap'), c = wrap.getBoundingClientRect();    // grow out of the seal that was touched
-    wrap.style.setProperty('--ox', (b.left + b.width / 2 - c.left) + 'px'); wrap.style.setProperty('--oy', (b.top + b.height / 2 - c.top) + 'px');
-    fx.pick(k); markRead(it.file); el.classList.add('read');
-    openVideo(it);
-    $('veil-x').focus({ preventScroll: true });
-  });
-  function closeCard(){
-    if ($('veil').hidden || $('veil').classList.contains('closing')) return;
-    fx.close(); $('veil').classList.add('closing'); closeVideo();
-    setTimeout(() => { $('veil').hidden = true; const el = field.querySelector(`[data-k="${openK}"]`); if (el) el.focus({ preventScroll: true }); }, reduce ? 0 : 260);
+  /* ---------- the collection: one printed memento per video, in manifest order ---------- */
+  const TILTS = [-1.4, 1.1, -.6, 1.6, -1.1, .7, -1.7, .9, -.4];
+  const postmark = k => '<svg class="pm" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="20"/>'
+    + `<path id="pm${k}" d="M30 13a17 17 0 1 1 0 34a17 17 0 1 1 0-34" stroke="none"/><text><textPath href="#pm${k}">INDIA · 2026 · INDIA ·</textPath></text>`
+    + '<path d="M-6 26q6-4 12 0t12 0M-6 34q6-4 12 0t12 0"/></svg>';
+  function build(){
+    $('count').textContent = items.length ? ' · ' + pad(items.length) : '';
+    $('empty').hidden = !!items.length;
+    $('grid').innerHTML = items.map((it, k) =>
+      `<li style="--tilt:${TILTS[k % TILTS.length]}deg;--in:${(.1 + k * .07).toFixed(2)}s"><button class="memo" data-k="${k}" aria-label="Message number ${it.n}">
+        <span class="serial">NO. ${pad(it.n)}</span><span class="no">${pad(it.n)}</span>
+        <span class="from">From:<i>your favourite people</i></span>
+        <span class="open">OPEN MESSAGE →</span>${postmark(k)}</button></li>`).join('');
+    paintDelivered();
   }
-  $('veil-x').onclick = closeCard;
-  $('veil').addEventListener('click', e => { if (e.target === $('veil')) closeCard(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+  function paintDelivered(){
+    $('grid').querySelectorAll('.memo').forEach(b => {
+      const it = items[+b.dataset.k], has = b.querySelector('.delivered');
+      if (read.has(it.file) && !has) b.insertAdjacentHTML('beforeend', '<span class="delivered" aria-hidden="true">DELIVERED</span>');
+      b.setAttribute('aria-label', 'Message number ' + it.n + (read.has(it.file) ? ', watched' : ''));
+    });
+  }
+
+  /* ---------- the viewer dialog ---------- */
+  let openK = -1, returnTo = null;
+  $('grid').addEventListener('click', e => {
+    const b = e.target.closest('.memo'); if (!b) return;
+    returnTo = b; fx.pick(+b.dataset.k); openAt(+b.dataset.k);
+  });
+  function openAt(k){
+    if (session) closeVideo();
+    openK = k; const it = items[k];
+    $('v-title').innerHTML = 'Message No. ' + pad(it.n) + '<i>from your favourite people</i>';
+    $('v-pos').textContent = pad(k + 1) + ' / ' + pad(items.length);
+    $('prev').disabled = k === 0;
+    $('next').textContent = k === items.length - 1 ? 'Last page ›' : 'Next ›';
+    if ($('veil').hidden) {
+      $('veil').classList.remove('closing'); $('veil').hidden = false;
+      document.documentElement.classList.add('locked');
+      $('veil-x').focus({ preventScroll: true });
+    }
+    openVideo(it);
+  }
+  function closeViewer(then){
+    if ($('veil').hidden || $('veil').classList.contains('closing')) return;
+    fx.close(); closeVideo(); $('veil').classList.add('closing');
+    setTimeout(() => {
+      $('veil').hidden = true; document.documentElement.classList.remove('locked');
+      if (then) then(); else if (returnTo) returnTo.focus({ preventScroll: true });
+    }, reduce ? 0 : 240);
+  }
+  $('veil-x').onclick = () => closeViewer();
+  $('prev').onclick = () => { if (openK > 0) { fx.tap(); openAt(openK - 1); } };
+  $('next').onclick = () => {
+    fx.tap();
+    if (openK < items.length - 1) openAt(openK + 1);
+    else closeViewer(() => { showScene('closing'); $('revisit').focus({ preventScroll: true }); });
+  };
+  $('veil').addEventListener('click', e => { if (e.target === $('veil')) closeViewer(); });
+  addEventListener('keydown', e => {
+    if ($('veil').hidden) return;
+    if (e.key === 'Escape') return closeViewer();
+    if (e.key === 'Tab') {                                            // keep focus inside the dialog
+      const f = [...$('veil').querySelectorAll('button,video')].filter(x => !x.hidden && !x.disabled && x.offsetParent);
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 
   /* ---------- video ----------
-     Every video starts downloading the moment this page opens, in seal order; the card that is open goes first.
-     Each file comes in 4 MB pieces over 4 connections at once and is kept in the browser's own storage on disk,
-     so the videos survive a reload or a second visit (open the page once with ?prep on Satty's phone and
-     everything is ready). A video that is fully on the device plays from there and cannot stall. One that is not
-     there yet shows a ring with the time left, unless one connection is clearly faster than the video itself, or
-     Satty chooses not to wait. Files over 1 GB, and everything when storage is missing or full, stream instead. */
+     Every video starts downloading the moment this page opens, in manifest order; the one that is open goes first.
+     Each file comes in 4 MB pieces over 4 connections at once and is kept in the browser's own storage on disk
+     (Cache Storage "satty-videos"), so the videos survive a reload or a second visit (open the page once with ?prep
+     on Satty's phone and everything is ready). A video that is fully on the device plays from there and cannot
+     stall. One that is not there yet shows a ring with the time left, unless one connection is clearly faster than
+     the video itself, or Satty chooses not to wait. Files over 1 GB, and everything when storage is missing or full,
+     stream instead. */
   const player = $('player');
   const PIECE = 4 << 20, LANES = 4, BIG = 1e9;
   const saver = !!(navigator.connection && navigator.connection.saveData);
@@ -467,26 +528,31 @@ h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-
     pump();
   }
 
-  /* the preparation panel, shown only with ?prep in the address */
+  /* the preparation tag, shown only with ?prep in the address; every number comes from the queue above */
   let prepT = 0;
   function paintPrep(){
     if (!prep || performance.now() - prepT < 250) return; prepT = performance.now();
     const all = jobs.filter(j => j.state !== 'skip'), ok = all.filter(j => j.state === 'ready').length, skipped = jobs.length - all.length;
+    const failed = jobs.filter(j => j.state === 'failed').length;
     const total = all.reduce((s, j) => s + j.size, 0), have = all.reduce((s, j) => s + Math.min(j.size, progressOf(j)), 0), r = rate();
     const mb = x => Math.round(x / 1e6).toLocaleString();
-    let head, sub;
+    let head, sub, state = 'busy';
     if (!jobs.length) { head = 'No videos yet'; sub = ''; }
-    else if (ok === all.length) { head = ok ? `All ${ok} video${ok === 1 ? ' is' : 's are'} saved on this device` : 'Nothing to save on this device'; sub = 'Ready. Open the link without ?prep in this same browser.'; }
-    else {
+    else if (ok === all.length) {
+      head = ok ? `All ${ok} video${ok === 1 ? ' is' : 's are'} saved on this device` : 'Nothing could be saved on this device';
+      sub = ok ? 'Ready. Open the link without ?prep in this same browser.' : '';
+      state = ok && !skipped ? 'ok' : 'err';
+    } else {
       head = 'Saving videos to this device: ' + ok + ' / ' + all.length;
       sub = mb(have) + ' / ' + mb(total) + ' MB' + (r ? ' · ' + (r * 8 / 1e6).toFixed(1) + ' Mb/s · about ' + Math.max(1, Math.ceil((total - have) / r / 60)) + ' min left' : '') + ' · Keep this page open';
     }
-    if (!box && jobs.length) sub = 'This browser can’t store videos here; they will stream.';
-    else if (full) sub = 'Storage is full; the rest will stream. ' + sub;
-    else if (skipped) sub += ' · ' + skipped + ' over 1 GB will stream';
-    if (jobs.some(j => j.state === 'failed')) sub += ' · Some downloads failed; reload to retry.';
+    if (!box && jobs.length) { sub = 'This browser can’t store videos here; they will stream online.'; state = 'err'; }
+    else if (full) { sub = 'Storage is full; the rest will stream online. ' + sub; state = 'err'; }
+    else if (skipped) sub += ' · ' + skipped + ' over 1 GB will stream online';
+    if (failed) { sub += ' · ' + failed + ' failed to save; reload to retry.'; state = 'err'; }
     $('prep-h').textContent = head; $('prep-s').textContent = sub;
-    $('prep').classList.toggle('ok', !!jobs.length && ok === all.length && !!box); $('prep').hidden = false;
+    $('prep').classList.toggle('ok', state === 'ok'); $('prep').classList.toggle('err', state === 'err');
+    $('prep').hidden = false; document.body.classList.add('has-prep');
   }
   if (prep) setInterval(paintPrep, 1000);
 
@@ -573,58 +639,10 @@ h1{margin:0;font:italic 500 clamp(52px,15vw,88px)/1 var(--font);letter-spacing:-
   $('go').onclick = () => { fx.tap(); go(); };
   $('buf-skip').onclick = () => { if (!session) return; const ses = session; stream(ses); go(); };
   player.addEventListener('play', () => { $('go').hidden = true; player.controls = true; });
-
-  /* ---------- opening the envelope ---------- */
-  $('env').onclick = () => {
-    if ($('env').classList.contains('open')) return;
-    $('env').classList.add('open'); fx.open(); foil();
-    setTimeout(() => $('intro').classList.add('leave'), reduce ? 0 : 1100);
-    setTimeout(() => { $('intro').hidden = true; $('scene').hidden = false; build(); }, reduce ? 0 : 1600);
-  };
-  $('snd').onclick = () => {
-    sound = !sound;
-    $('snd').setAttribute('aria-pressed', sound); $('snd').setAttribute('aria-label', sound ? 'Sound off' : 'Sound on');
-    $('snd-wave').setAttribute('d', sound ? 'M17 8.5a5 5 0 010 7' : 'M17 9.5l4 5M21 9.5l-4 5'); fx.tap();
-  };
-
-  /* ---------- ambient dust + foil shower ---------- */
-  if (!reduce) (() => {
-    const c = $('dust'), x = c.getContext('2d'), col = themeColor('--accent'); let W, H, dpr;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
-    size(); addEventListener('resize', size);
-    const ps = Array.from({length: 30}, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.4, v: .00012 + Math.random() * .00028, p: Math.random() * 6.28, d: (Math.random() - .5) * .0002 }));
-    (function frame(t){
-      x.clearRect(0, 0, W, H);
-      ps.forEach(p => {
-        p.y -= p.v; p.x += p.d; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-        x.globalAlpha = .08 + .22 * (0.5 + 0.5 * Math.sin(t / 1400 + p.p));
-        x.fillStyle = col; x.beginPath(); x.arc(p.x * W, p.y * H, p.r * dpr, 0, 6.3); x.fill();
-      });
-      requestAnimationFrame(frame);
-    })(0);
-  })();
-  function foil(){
-    if (reduce) return;
-    const c = $('foil'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
-    const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
-    const cols = ['--accent', '--seal', '--ink', '--accent', '--muted'].map(themeColor);
-    const ps = Array.from({length: 100}, (_, i) => {
-      const a = -Math.PI/2 + (Math.random() - .5) * 2.4, v = (4 + Math.random() * 11) * dpr;
-      return { x: W/2, y: H*.5, vx: Math.cos(a)*v, vy: Math.sin(a)*v, s: (3 + Math.random()*6) * dpr, r: Math.random()*6, vr: (Math.random()-.5)*.3, w: Math.random()*6.28, c: cols[i % cols.length] };
-    });
-    let n = 0; const life = 240;
-    (function frame(){
-      x.clearRect(0, 0, W, H);
-      ps.forEach(p => {
-        p.vy += .16 * dpr; p.vy = Math.min(p.vy, 3.2 * dpr); p.vx *= .975; p.w += .09;
-        p.x += p.vx + Math.sin(p.w) * .9 * dpr; p.y += p.vy; p.r += p.vr;
-        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.w));
-        x.fillStyle = p.c; x.globalAlpha = Math.max(0, Math.min(1, (life - n) / 80));
-        x.fillRect(-p.s/2, -p.s/2, p.s, p.s); x.restore();
-      });
-      ++n < life ? requestAnimationFrame(frame) : x.clearRect(0, 0, W, H);
-    })();
-  }
+  // Delivered once it has really been watched: played to the end, or nearly.
+  const watched = () => { if (session && player.duration && (player.ended || player.currentTime / player.duration > .92)) markRead(session.it.file); };
+  player.addEventListener('ended', watched);
+  player.addEventListener('timeupdate', watched);
 
   load();
 })();

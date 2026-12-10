@@ -35,11 +35,16 @@ Satty 打开一个秘密链接，点编号火漆，看朋友们的视频。只�
 之后同一个浏览器打开普通链接，视频直接从手机里播放，不会卡。`?prep` 不会把视频标成“已看”。
 （Safari 可能会清理 7 天没打开过的网站数据，所以最好在生日前几天内做这一步。）超过 1 GB 的视频不存到手机，直接在线播放。
 
-## 换颜色
+## 外观和图片
 
-在 GitHub 上打开 `public/satty.html`，点铅笔图标编辑。最上面的 `:root{ ... }` 就是配色：
-把 A 那一段删掉或注释掉，再把 B（墨绿金）或 C（藏蓝玫瑰金）那一段前后的 `/*` 和 `*/` 去掉，保存（Commit）。
-`public/admin.html` 顶部有同样的一段，想一起换就照做一遍。
+Satty 的页面是“A Ticket to India”旅行主题：开场是明信片 + BOARD NOW，然后是 “Postmarked with Love” 视频卡片，最后一页是一张小纸条。
+
+- 图片在 `public/img/`：`ticket.webp`（明信片，另有手机用的 `ticket-900.webp`）、`board-now.webp`（按钮）、`background.jpg`（纸张背景）。
+  替换图片时保持文件名不变即可。
+- 颜色和字体：在 GitHub 上编辑 `public/satty.html` 最上面的 `:root{ ... }`。
+- 卡片数量随上传的视频自动变化，不用改代码。
+- 卡片上的 “DELIVERED” 邮戳：Satty 把那个视频看完（或看到 92% 以上）才会出现，只存在这台手机的浏览器里；`?prep` 不会盖章。
+- `public/admin.html` 还是原来的深色样式（只有你看得到）。
 
 ## 本地
 
